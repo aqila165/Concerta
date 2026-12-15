@@ -28,7 +28,7 @@
 ## Tech Stack
 
 - **Backend**: PHP 8.4+, Laravel 13, Eloquent ORM
-- **Database**: SQLite (local/quick demo) or MySQL (production)
+- **Database**: PostgreSQL 18 (production on Railway) or SQLite (local development)
 - **Frontend**: Blade, Bootstrap 5, Bootstrap Icons, Chart.js 4, Space Grotesk / Plus Jakarta Sans / Space Mono
 - **Utilities**: Built-in pure-PHP SVG QR generator (`App\Support\QrCodeSvg`) and PDF generator (`App\Support\SimplePdfDocument`)
 - **Deployment**: Docker (`Dockerfile`), `railway.json`, `scripts/railway-start.sh`
@@ -91,8 +91,8 @@ scripts/railway-start.sh               # Production boot, migrate, seed, serve
 This repository includes ready-to-use Railway deployment files (`Dockerfile`, `railway.json`, `scripts/railway-start.sh`, `.env.railway.example`):
 
 1. Create a new project on [Railway](https://railway.com) and deploy from this GitHub repository.
-2. *(Optional)* Add a **MySQL** service, or set `DB_CONNECTION=sqlite` for a single-container setup.
-3. Configure environment variables using `.env.railway.example` as a template (`APP_KEY`, `APP_URL`, database credentials).
+2. Add a managed **PostgreSQL** service (`postgres` template) so data persists across deploys and tables can be inspected/edited directly from Railway's Database Data tab.
+3. Configure environment variables using `.env.railway.example` as a template (`APP_KEY`, `APP_URL`, `DB_CONNECTION=pgsql`, and `${{Postgres.*}}` reference variables).
 4. Generate a public domain under **Settings -> Networking -> Generate Domain** and update `APP_URL`.
 
 On container boot, `scripts/railway-start.sh` automatically runs migrations, seeds initial data if the `events` table is empty, caches routes/views, and serves on `$PORT` with healthcheck at `/up`.
